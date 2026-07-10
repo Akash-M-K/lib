@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>📚 College Library · Management</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+    <!-- Google Font (Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet"/>
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="library-card" id="app">
+
+    <!-- header -->
+    <div class="header">
+        <h1><i class="fas fa-landmark"></i> Library · College</h1>
+        <div class="stats-badge">
+            <span><i class="fas fa-book-open"></i> Total <span class="count" id="totalBooks">0</span></span>
+            <span><i class="fas fa-circle-check"></i> Available <span class="count" id="availableBooks">0</span></span>
+        </div>
+    </div>
+
+    <!-- action bar -->
+    <div class="action-bar">
+        <div class="search-box">
+            <i class="fas fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="Search by title, author, or ISBN..." />
+        </div>
+        <div class="btn-group">
+            <button class="btn btn-primary" id="openAddModalBtn"><i class="fas fa-plus"></i> Add Book</button>
+            <button class="btn btn-outline" id="resetLibraryBtn"><i class="fas fa-rotate-right"></i> Reset</button>
+        </div>
+    </div>
+
+    <!-- table -->
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>ISBN</th>
+                    <th>Status</th>
+                    <th style="text-align: right;">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="bookTableBody">
+                <!-- dynamic rows will be injected -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal (Add / Edit) -->
+<div class="modal-overlay" id="bookModal">
+    <div class="modal">
+        <h2 id="modalTitle"><i class="fas fa-book"></i> Add Book</h2>
+        <form id="bookForm">
+            <label for="bookTitle">Title *</label>
+            <input type="text" id="bookTitle" placeholder="e.g. Clean Code" required />
+
+            <label for="bookAuthor">Author *</label>
+            <input type="text" id="bookAuthor" placeholder="e.g. Robert C. Martin" required />
+
+            <label for="bookIsbn">ISBN *</label>
+            <input type="text" id="bookIsbn" placeholder="978-0132350884" required />
+
+            <label for="bookStatus">Status</label>
+            <select id="bookStatus">
+                <option value="Available">Available</option>
+                <option value="Borrowed">Borrowed</option>
+            </select>
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-close-modal" id="closeModalBtn">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="saveBookBtn"><i class="fas fa-save"></i> Save</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- External JavaScript -->
+<script src="script.js"></script>
+</body>
+</html>
